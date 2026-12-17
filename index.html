@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN" data-type="service"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="陈俊卓（予安 / Ryan），杭州 RPA 开发工程师。关注企业自动化、AI 工作流与技术培训。">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta property="og:title" content="陈俊卓 · 予安 / Ryan">
+  <meta property="og:description" content="RPA 开发、AI 工作流与技术培训。">
+  <meta property="og:type" content="website">
+  <title>陈俊卓 · 予安 / Ryan | 个人主页</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f6fc;
+      --ink: #281e37;
+      --muted: #5d506e;
+      --line: #ded5e9;
+      --accent: #603a98;
+      --dark: #241832;
+      --white: #fcf7ff;
+      --radius: 5px;
+      --heading: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; line-height: 1.75; }
+    h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(100% - clamp(2.5rem, 11.2vw, 10rem), 72.5rem); margin-inline: auto; }
+    .skip { position: fixed; z-index: 3; inset: 12px auto auto 12px; padding: 10px 16px; background: var(--white); transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .signature { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; white-space: nowrap; }
+    .signature > span:first-child { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: var(--accent); color: var(--white); font: italic 22px/1 Georgia, serif; }
+    .signature > span:last-child { font-weight: 700; letter-spacing: .09em; }
+    .nav { display: flex; align-items: center; gap: clamp(0.85rem, 2.6vw, 2.35rem); }
+    .nav a, .back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .875rem; color: var(--muted); }
+    .nav a:hover, .back:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 9px 17px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; background: transparent; color: var(--ink); font-size: .875rem; font-weight: 650; transition: background .18s, color .18s, transform .18s; }
+    .button:hover { background: #ede3f6; transform: translateY(-2px); }
+    .button:active { transform: translateY(0); }
+    .button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .primary { color: var(--white); background: var(--accent); border-color: var(--accent); }
+    .primary:hover { background: #4d2c80; }
+
+    .hero { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); min-height: calc(100svh - 77px); padding-block: clamp(3.5rem, 7vw, 7rem); }
+    .hero-copy { animation: enter .55s ease-out both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .kicker { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 700 .875rem/1.45 var(--mono); letter-spacing: .12em; }
+    .kicker::before { content: ""; flex: 0 0 22px; height: 1px; background: currentColor; }
+    .hero h1 { margin-top: .22em; font: 700 clamp(4.25rem, 7.1vw, 6.65rem)/1.06 var(--heading); letter-spacing: -.065em; }
+    .aliases { display: flex; align-items: baseline; gap: 14px; margin-top: 12px; color: var(--accent); }
+    .aliases strong { font: 700 clamp(1.5rem, 2.5vw, 2.15rem)/1 var(--heading); }
+    .aliases i { font: italic clamp(2.2rem, 4vw, 3.45rem)/1 Georgia, serif; letter-spacing: -.065em; }
+    .aliases span { color: #79658d; }
+    .hero-role { margin-top: 31px; font-size: clamp(1.15rem, 2vw, 1.48rem); font-weight: 750; }
+    .hero-description { max-width: 30rem; margin-top: 9px; color: var(--muted); font-size: 1.025rem; line-height: 1.83; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+
+    .photo { display: grid; position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius); }
+    .photo img, .photo-art { grid-area: 1 / 1; width: 100%; height: 100%; position: absolute; inset: 0; }
+    .photo img { z-index: 1; object-fit: cover; }
+    .photo img:not([src]), .photo:has(img[src]) .photo-art { display: none; }
+    .portrait { aspect-ratio: 1 / 1.05; background: #69479b; }
+    .portrait img { object-position: center 33%; }
+    .portrait .photo-art { overflow: hidden; color: #f7ecff; background: linear-gradient(145deg, #543487, #7851aa); }
+    .portrait .photo-art::before { content: ""; position: absolute; inset: 5%; border: 1px solid #f7ecff74; }
+    .portrait .photo-art::after { content: ""; position: absolute; inset: 10% 12% 13%; border-block: 1px solid #f7ecff23; background: repeating-linear-gradient(90deg, #f7ecff14 0 1px, transparent 1px 12.5%); }
+    .portrait-orbit { position: absolute; top: 43%; left: 50%; width: 68%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid #f7ecff77; border-radius: 50%; box-shadow: 0 0 0 16px #f7ecff1a, 0 0 0 34px #f7ecff0f; }
+    .portrait-letter { position: absolute; z-index: 1; top: 42%; left: 48%; transform: translate(-50%, -50%); font: italic clamp(8.5rem, 20vw, 18rem)/.8 Georgia, serif; letter-spacing: -.11em; }
+    .plate-label { position: absolute; z-index: 2; left: 9%; bottom: 9%; display: flex; flex-direction: column; gap: 2px; }
+    .plate-label strong { font-weight: 650; font-size: 1rem; letter-spacing: .1em; }
+    .plate-label small { font: .78rem/1.4 var(--mono); letter-spacing: .12em; }
+    .plate-mark { position: absolute; right: 9%; bottom: 9%; font: 300 1.6rem/1 var(--mono); }
+    .photo-note { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--muted); font: .78rem/1.5 var(--mono); letter-spacing: .08em; }
+    .photo-note span:last-child { text-align: right; }
+
+    .metrics { border-block: 1px solid var(--line); background: #f0eaf7; }
+    .metrics dl { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .metric { padding: 24px 28px 25px; display: flex; flex-direction: column-reverse; justify-content: center; }
+    .metric:first-child { padding-left: 0; }
+    .metric + .metric { border-left: 1px solid var(--line); }
+    .metric dt { margin-top: 4px; color: var(--muted); font-size: .875rem; }
+    .metric dd { color: var(--accent); font: 600 clamp(2rem, 4.5vw, 3.35rem)/1.05 var(--heading); letter-spacing: -.055em; }
+
+    .section { padding-block: clamp(4.6rem, 9vw, 8.8rem); }
+    .section-title { font: 700 clamp(2.55rem, 5.2vw, 4.7rem)/1.16 var(--heading); letter-spacing: -.06em; }
+    .kicker + .section-title { margin-top: 12px; }
+    .section-lead { margin-top: 17px; color: var(--muted); font-size: 1.05rem; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(2rem, 7.4vw, 7rem); }
+    .about-copy { display: grid; gap: 14px; font-size: 1.04rem; color: var(--muted); }
+    .about-copy strong { color: var(--ink); }
+    .focus-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; padding: 0; list-style: none; }
+    .focus-list li { border: 1px solid var(--line); border-radius: 40px; padding: 4px 12px; color: var(--ink); font-size: .875rem; }
+
+    .experience { border-top: 1px solid var(--line); }
+    .history { margin-top: 40px; }
+    .career { display: grid; grid-template-columns: minmax(10rem, .32fr) minmax(0, 1fr); gap: 20px 42px; border-top: 1px solid var(--line); padding-block: 32px; }
+    .career:last-child { border-bottom: 1px solid var(--line); }
+    .career-date { padding-top: 6px; color: var(--accent); font: 650 .875rem/1.5 var(--mono); }
+    .career h3 { font-size: clamp(1.25rem, 2.6vw, 1.85rem); line-height: 1.35; }
+    .career h4 { margin-top: 7px; font-size: 1rem; }
+    .career div > p { margin-top: 10px; color: var(--muted); }
+    .career-stages { list-style: none; padding: 0; margin-top: 17px; display: grid; gap: 10px; color: var(--muted); }
+    .career-stages li { display: grid; grid-template-columns: 5.7rem 1fr; gap: 9px; }
+    .career-stages time { color: var(--accent); font: 650 .875rem/1.75 var(--mono); padding-top: 3px; }
+    .career-stages strong { color: var(--ink); }
+    .work-frame { width: 100%; margin-top: 30px; aspect-ratio: 3.05 / 1; min-height: 180px; background: #e9dff4; }
+    .work-frame .photo-art { color: #59456e; background: #e9dff4; display: grid; place-items: center; }
+    .work-frame .photo-art::before { content: ""; position: absolute; inset: 13px; border: 1px solid #8a709e75; }
+    .work-frame .plate-label { position: relative; left: auto; bottom: auto; text-align: center; }
+    .work-frame .plate-mark { right: 24px; bottom: 20px; }
+
+    .projects { color: var(--white); background: var(--dark); }
+    .projects .kicker { color: #d9baff; }
+    .projects .section-lead { color: #e1d7ed; }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; border: solid #61516f; border-width: 1px 0 0 1px; }
+    .project { display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: clamp(1.45rem, 3.2vw, 2.5rem); border: solid #61516f; border-width: 0 1px 1px 0; }
+    .project-category { color: #d9baff; font-size: .875rem; letter-spacing: .08em; }
+    .project h3 { font-size: clamp(1.25rem, 2.35vw, 1.8rem); line-height: 1.35; }
+    .project p:last-child { color: #e1d7ed; }
+
+    .life { background: #f0eaf7; }
+    .life-head { display: grid; grid-template-columns: .9fr 1.1fr; align-items: end; gap: 22px 60px; }
+    .life-head .section-lead { margin: 0 0 2px; }
+    .gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 12px; margin-top: 33px; }
+    .gallery .photo { min-height: 245px; }
+    .gallery .photo-art { display: grid; place-items: center; color: #f9f0ff; }
+    .gallery .photo-art::before { content: ""; position: absolute; inset: 12px; border: 1px solid #fbf0ff66; }
+    .gallery .plate-label { left: 22px; bottom: 20px; }
+    .gallery .plate-mark { right: 22px; bottom: 20px; }
+    .gallery .view { background: #5b3f80; }
+    .gallery .travel { background: #735095; }
+    .gallery .sports { background: #4f476f; }
+    .frame-symbol { width: 68px; height: 44px; border: 1px solid currentColor; display: grid; place-items: center; transform: translateY(-7px); }
+    .frame-symbol::after { content: ""; width: 24px; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; }
+    .travel .frame-symbol { width: 42px; height: 42px; transform: translateY(-7px) rotate(45deg); }
+    .sports .frame-symbol { width: 55px; height: 55px; border-radius: 50%; }
+    .sports .frame-symbol::after { width: 100%; height: 1px; border: 0; background: currentColor; transform: rotate(-45deg); }
+
+    .footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 94px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 15px; padding-block: 12px; }
+    .footer small { color: var(--muted); font-size: .875rem; }
+    .footer-actions { display: flex; align-items: center; gap: 14px; }
+    .edit-button { border: 0; padding: 0; background: transparent; cursor: pointer; }
+
+    .photo-editor { width: min(34rem, calc(100% - 28px)); max-height: calc(100% - 28px); margin: auto; padding: clamp(16px, 4vw, 26px); overflow: auto; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 90px #23163350; }
+    .photo-editor::backdrop { background: #271b36a0; }
+    .photo-editor h2 { font-size: 1.5rem; }
+    .editor-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .editor-help { margin: 7px 0 16px; color: var(--muted); font-size: .875rem; }
+    .editor-list { border-top: 1px solid var(--line); }
+    .editor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 7px; padding-block: 7px; border-bottom: 1px solid var(--line); }
+    .editor-row strong { font-size: .875rem; }
+    .editor-row strong small { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+    .editor-row .button { min-height: 44px; padding: 5px 10px; }
+    .file-field { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; overflow: hidden; }
+    .file-field:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .file-field:disabled + label { opacity: .55; cursor: wait; }
+    label.button { cursor: pointer; }
+    .editor-status { margin-top: 11px; min-height: 1.65em; font-size: .875rem; color: var(--accent); }
+    .editor-actions { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+    @media (max-width: 850px) {
+      .hero { gap: 2rem; }
+      .hero-description { font-size: 1rem; }
+      .wrap { width: calc(100% - 3.5rem); }
+    }
+
+    @media (max-width: 660px) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .masthead-inner { flex-wrap: wrap; justify-content: space-between; padding-top: 9px; gap: 4px 12px; }
+      .masthead .nav { order: 2; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 0; border-top: 1px solid var(--line); }
+      .nav a { min-height: 44px; justify-content: center; white-space: nowrap; }
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: 35px; padding-block: 3.25rem 2.65rem; }
+      .hero h1 { font-size: clamp(3.8rem, 16vw, 5.5rem); }
+      .hero-role { margin-top: 22px; }
+      .hero-actions { margin-top: 21px; }
+      .portrait { aspect-ratio: 1.18; }
+      .portrait-letter { font-size: 41vw; }
+      .portrait-orbit { width: 57%; }
+      .metric { padding: 16px 9px 17px; }
+      .metric dd { font-size: 1.85rem; }
+      .metric dt { font-size: .78rem; line-height: 1.45; }
+      .section { padding-block: 3.8rem; }
+      .about-grid, .life-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .history { margin-top: 25px; }
+      .career { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-block: 23px; }
+      .career-stages li { grid-template-columns: 4.8rem 1fr; gap: 5px; }
+      .project-grid { grid-template-columns: minmax(0, 1fr); margin-top: 25px; }
+      .gallery { grid-template-columns: 1fr 1fr; margin-top: 25px; }
+      .gallery .photo { min-height: 174px; }
+      .gallery .view { grid-column: 1 / -1; min-height: 224px; }
+      .gallery .plate-label { left: 19px; bottom: 17px; }
+      .gallery .plate-mark { right: 19px; bottom: 18px; }
+    }
+
+    @media (max-width: 360px) {
+      .gallery .plate-mark { display: none; }
+      .gallery .plate-label small { letter-spacing: .05em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到正文</a>
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="signature" href="#top" aria-label="予安，返回首页"><span aria-hidden="true">R</span><span>予安<span lang="en"> / Ryan</span></span></a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#about">关于</a>
+        <a href="#experience">经历</a>
+        <a href="#projects">项目</a>
+        <a href="#life">生活</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <p class="kicker">杭州 · RPA 开发与 AI 应用</p>
+        <h1>陈俊卓</h1>
+        <p class="aliases"><strong>予安</strong><span aria-hidden="true">/</span><i lang="en">Ryan</i></p>
+        <p class="hero-role">RPA 开发工程师</p>
+        <p class="hero-description">在可靠护理负责企业 RPA 开发、运维及流程标准化，并将 AI 工作流应用于发票处理、采购行情日报等业务。曾负责浦发银行全行 RPA 培训及项目售后技术保障。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">看代表项目</a>
+          <a class="button" href="#experience">查看职业经历</a>
+        </div>
+      </div>
+      <figure>
+        <div class="photo portrait" data-photo-slot="portrait" data-label="个人头像">
+          <div class="photo-art" aria-hidden="true">
+            <span class="portrait-orbit"></span><span class="portrait-letter">R</span>
+            <span class="plate-label"><strong>个人头像</strong><small>PORTRAIT</small></span><span class="plate-mark">+</span>
+          </div>
+          <img alt="陈俊卓个人头像" width="800" height="840" decoding="async">
+        </div>
+        <figcaption class="photo-note"><span>CHEN JUNZHUO</span><span>BASED IN HANGZHOU</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="metrics">
+      <dl class="wrap">
+        <div class="metric"><dt>开发与运维的 RPA 应用</dt><dd>100+</dd></div>
+        <div class="metric"><dt>运行调度设备</dt><dd>11 台</dd></div>
+        <div class="metric"><dt>开发与部署涉及的 RPA 账号</dt><dd>13 个</dd></div>
+      </dl>
+    </div>
+
+    <section class="section wrap about-grid" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 class="section-title" id="about-title">专业概览</h2>
+      </div>
+      <div class="about-copy">
+        <p><strong>陈俊卓，花名予安，英文名 Ryan。</strong>出生于河南，现居杭州。2024 年毕业于武汉文理学院信息管理与信息系统专业。</p>
+        <p>职业经历覆盖一线技术支持、银行项目交付与企业内部自动化，负责过需求评估、流程开发、上线运维、技术培训及团队管理。</p>
+        <p>2024 年开始研究 AI 工作流，2026 年起使用 AI 编程开发内部工具，将 AI 的识别与信息提取能力接入企业现有的 RPA 流程。</p>
+        <ul class="focus-list" aria-label="技术与专业方向">
+          <li>影刀 RPA</li><li>Python</li><li>SQL</li><li>AI 工作流</li><li>AI 编程</li><li>项目交付与技术培训</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 class="section-title" id="experience-title">职业与教育经历</h2>
+        <div class="history">
+          <article class="career">
+            <p class="career-date"><time datetime="2026-04">2026.04</time> 至今</p>
+            <div>
+              <h3>杭州可靠护理股份有限公司</h3>
+              <h4>RPA 开发工程师</h4>
+              <p>负责公司 RPA 应用的开发、运维与优化。梳理现有流程，建立需求、开发和上线规范，统一管理应用、账号与调度设备，承担实习生带教。</p>
+              <p>参与公司「001 工程」技术组，面向内部开展 AI 技术转训和工作流开发培训，参与合同审核智能化改造，并将 AI 能力接入实际业务流程。</p>
+            </div>
+          </article>
+          <article class="career">
+            <p class="career-date"><time datetime="2024-05">2024.05</time> – <time datetime="2026-03">2026.03</time></p>
+            <div>
+              <h3>杭州分叉智能科技有限公司（影刀）</h3>
+              <h4>售后技术支持 · 项目交付与培训 · 团队管理</h4>
+              <p>从一线在线技术支持做起，跟进客户问题，整理教程和帮助文档，并协同产研推进产品体验与智能客服优化。</p>
+              <ol class="career-stages" aria-label="2025 年岗位进展">
+                <li><time datetime="2025-02">2025.02</time><span>负责<strong>飞行计划培训考核</strong>，筹备培训考核体系，开展伙伴认证，并参与系统设计。</span></li>
+                <li><time datetime="2025-03">2025.03</time><span>加入<strong>浦发银行 RPA 改造项目</strong>，参与流程迁移、私有化部署支持及需求开发。</span></li>
+                <li><time datetime="2025-06">2025.06</time><span>接手<strong>浦发全行 RPA 培训</strong>，搭建培训体系，带教各分行老师，并建设使用与排障知识库。</span></li>
+                <li><time datetime="2025-09">2025.09</time><span>担任<strong>浦发项目售后技术侧负责人</strong>，带队驻场保障。同时担任杭州在线团队小组长，负责线上支持、新人培养、招聘面试和绩效考核。</span></li>
+              </ol>
+              <p>参与 PoC 评估及实施，获影刀「良师益友」称号与「坚韧品质奖」。</p>
+            </div>
+          </article>
+          <article class="career">
+            <p class="career-date"><time datetime="2022-06">2022.06</time> – <time datetime="2022-09">2022.09</time></p>
+            <div>
+              <h3>泰康人寿武汉分公司</h3>
+              <h4>数据分析实习生</h4>
+              <p>用 Python 和 SQL 清洗业务数据，借助 Excel 和 Power BI 分析客户行为与保单收益的关系，整理分析结果并撰写项目报告。</p>
+            </div>
+          </article>
+          <article class="career">
+            <p class="career-date"><time datetime="2020-09">2020.09</time> – <time datetime="2024-06">2024.06</time></p>
+            <div>
+              <h3>武汉文理学院</h3>
+              <h4>信息管理与信息系统 · 本科</h4>
+              <p>学习 Python、数据库与 SQL、数据结构、软件工程等课程。专业课成绩排名前 5%，获多项奖学金与竞赛证书，获评优秀学生干部及优秀毕业生。曾任班长兼团支书、学院党务工作小组负责人和羽毛球队负责人。</p>
+            </div>
+          </article>
+        </div>
+        <figure class="photo work-frame" data-photo-slot="work" data-label="工作或培训照">
+          <div class="photo-art" aria-hidden="true"><span class="plate-label"><strong>工作或培训照</strong><small>AT WORK</small></span><span class="plate-mark">+</span></div>
+          <img alt="陈俊卓的工作或培训现场" width="1200" height="400" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <p class="kicker" lang="en">SELECTED WORK</p>
+        <h2 class="section-title" id="projects-title">代表项目</h2>
+        <p class="section-lead">从银行的流程迁移和培训，到企业内部的业务自动化。</p>
+        <div class="project-grid">
+          <article class="project">
+            <p class="project-category">可靠护理 · RPA 管理</p>
+            <h3>从需求到调度的 RPA 管理</h3>
+            <p>统一需求登记、开发和上线规范，集中管理 9 台虚拟机与 2 台实体机。应用覆盖达摩盘数据采集、机构订单录入及七大平台月账单获取等业务。</p>
+          </article>
+          <article class="project">
+            <p class="project-category">影刀 · 银行项目</p>
+            <h3>浦发银行 RPA 改造与培训</h3>
+            <p>将原有流程从艺赛旗迁移到影刀，协助私有化部署，并为行内需求开发专用自定义指令。通过培训、现场带教和知识库帮助各分行使用 RPA，后续带队负责售后技术保障。</p>
+          </article>
+          <article class="project">
+            <p class="project-category">影刀 · 数据自动化</p>
+            <h3>网易七鱼客服月报</h3>
+            <p>负责流程开发维护，每月自动抓取上月会话数据，清洗后写入飞书多维表格，生成可视化报表并推送到群聊。</p>
+          </article>
+          <article class="project">
+            <p class="project-category">可靠护理 · AI 与内部工具</p>
+            <h3>AI 工作流与轻量工具</h3>
+            <p>把 RPA 与 AI 工作流用于税局发票勾选、招投标查询和采购原料行情日报，并用 AI 编程开发内部发票识别工具、短信转发器及旺店通分销查单工具。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section life" id="life" aria-labelledby="life-title">
+      <div class="wrap">
+        <div class="life-head">
+          <div>
+            <h2 class="section-title" id="life-title">工作之外</h2>
+          </div>
+          <p class="section-lead">空闲时喜欢打篮球、打羽毛球，也喜欢带着相机旅行，记录沿途遇到的风景。</p>
+        </div>
+        <div class="gallery" aria-label="生活照片">
+          <figure class="photo view" data-photo-slot="photo" data-label="摄影作品">
+            <div class="photo-art" aria-hidden="true"><span class="frame-symbol"></span><span class="plate-label"><strong>摄影作品</strong><small>PHOTOGRAPHY</small></span><span class="plate-mark">+</span></div>
+            <img alt="陈俊卓的摄影作品" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <figure class="photo travel" data-photo-slot="travel" data-label="旅行照片">
+            <div class="photo-art" aria-hidden="true"><span class="frame-symbol"></span><span class="plate-label"><strong>旅行照片</strong><small>TRAVEL</small></span><span class="plate-mark">+</span></div>
+            <img alt="陈俊卓的旅行照片" width="640" height="480" loading="lazy" decoding="async">
+          </figure>
+          <figure class="photo sports" data-photo-slot="sports" data-label="运动照片">
+            <div class="photo-art" aria-hidden="true"><span class="frame-symbol"></span><span class="plate-label"><strong>运动照片</strong><small>SPORTS</small></span><span class="plate-mark">+</span></div>
+            <img alt="陈俊卓的运动照片" width="640" height="480" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <small>陈俊卓 · 予安 / Ryan</small>
+      <div class="footer-actions">
+        
+        <a class="back" href="#top">返回顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  
+
+  
+
+
+</body></html>
